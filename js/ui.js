@@ -4,7 +4,7 @@ import { getState, update, updateNested, resetAll } from './state.js?v=28';
 import * as dice from './dice.js?v=7';
 import { logRoll, renderLog, doClearLog } from './log.js?v=12';
 import { shortRest, longRest } from './rest.js?v=21';
-import { SPELL_FULL_TEXT } from './spelltext.js?v=10';
+import { SPELL_FULL_TEXT } from './spelltext.js?v=11';
 import { fireMadnessEvent, triggerScreenShake, triggerDamageFlash } from './madness.js?v=9';
 
 // Cache DOM refs
