@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Burst and Chromatic Orb included). The Cloak stays in inventory, unattuned.
 
 ### Fixed
+- The Items source filter now also shows spells you know that an item can
+  cast too (Fireball from the Staff of Power), not just item-only spells.
 - `docs/LANEZEL.md` was still at level 9; it now matches the sheet.
 - Every module imports one `state.js` version (app.js had drifted to v24
   while the rest loaded v23).
