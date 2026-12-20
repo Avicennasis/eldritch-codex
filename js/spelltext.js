@@ -157,6 +157,16 @@ export const SPELL_FULL_TEXT = {
 <p>A creature you touch has the Invisible condition until the spell ends. The spell ends early immediately after the target makes an attack roll, deals damage, or casts a spell.</p>
 <p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional creature for each spell slot level above 2.</p>`,
 
+'Feather Fall': `
+<div class="sft-school">Level 1 Transmutation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Reaction, which you take when you or a creature you can see within 60 feet of you falls</td></tr>
+  <tr><th>Range</th><td>60 feet</td></tr>
+  <tr><th>Components</th><td>V, M (a small feather or piece of down)</td></tr>
+  <tr><th>Duration</th><td>1 minute</td></tr>
+</table>
+<p>Choose up to five falling creatures within range. A falling creature's rate of descent slows to 60 feet per round until the spell ends. If a creature lands before the spell ends, the creature takes no damage from the fall, and the spell ends for that creature.</p>`,
+
 'Shield': `
 <div class="sft-school">Level 1 Abjuration</div>
 <table class="sft-stats">

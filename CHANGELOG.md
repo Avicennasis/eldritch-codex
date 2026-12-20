@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Feather Fall (1st level, Reaction), a DM bonus spell from the new
+  "Divine Inspiration" source, with full spell text and a Divine source
+  filter pill. It casts with normal spell slots.
 - Staff of Power: inventory entry with full rules text, a 20-pip charge
   tracker that regains 2d8+4 on a Long Rest, and a +5 (1d6+1 / 1d8+1)
   weapon attack. It takes the Cloak of Protection's attunement slot.

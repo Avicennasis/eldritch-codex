@@ -1,8 +1,8 @@
 // Short Rest / Long Rest logic
-import { CHARACTER, TINKER_RECIPES } from './data.js?v=36';
-import { getState, update } from './state.js?v=28';
+import { CHARACTER, TINKER_RECIPES } from './data.js?v=37';
+import { getState, update } from './state.js?v=29';
 import { rollHitDie } from './dice.js?v=7';
-import { logRoll } from './log.js?v=12';
+import { logRoll } from './log.js?v=13';
 import { fireMadnessEvent } from './madness.js?v=9';
 
 export function shortRest(hitDiceToSpend) {
