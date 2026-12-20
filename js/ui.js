@@ -1728,7 +1728,12 @@ function renderSpellCards() {
     // School
     if (spellFilters.school.length && !spellFilters.school.includes(sp.school)) return false;
     // Source
-    if (spellFilters.source.length && !spellFilters.source.includes(sp.sourceGroup || sp.source)) return false;
+    // A spell matches its own source, its sourceGroup, and "Item" when an item
+    // can cast it (e.g. the Sorcerer's Fireball, also castable from the staff)
+    if (spellFilters.source.length) {
+      const tags = [sp.source, sp.sourceGroup, sp.itemCasts ? 'Item' : null];
+      if (!spellFilters.source.some(f => tags.includes(f))) return false;
+    }
     // Damage type (damageType is an array or null — match if any selected type is in the spell's array)
     if (spellFilters.damageType.length) {
       if (!sp.damageType || !spellFilters.damageType.some(t => sp.damageType.includes(t))) return false;
