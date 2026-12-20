@@ -282,6 +282,15 @@
   gap: 8px;
 }
 
+/* Many-charge items (Staff of Power, 20 charges): own line, rows of 10 pips */
+.resource-counter.resource-counter--wide {
+  display: grid;
+  grid-template-columns: repeat(10, 22px);
+  justify-content: end;
+  flex-basis: 100%;
+  margin-top: 6px;
+}
+
 .resource-pip {
   width: 22px;
   height: 22px;

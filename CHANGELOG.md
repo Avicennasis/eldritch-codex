@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Staff of Power: inventory entry with full rules text, a 20-pip charge
+  tracker that regains 2d8+4 on a Long Rest, and a +5 (1d6+1 / 1d8+1)
+  weapon attack. It takes the Cloak of Protection's attunement slot.
 - Lanezel reaches level 11: max HP 68 (average), 11d6 hit dice, 11 sorcery
   points, and a 6th-level spell slot.
 - Sunbeam (6th level) with full spell text, a "Sunbeam Line" damage button for
@@ -16,6 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   d8s), Mind Sliver 3d6, Acid Splash 3d6.
 - Saved sessions gain any slot level added by a level-up at full, instead of
   showing 0 until the next Long Rest.
+
+### Changed
+- With the Staff of Power attuned in place of the Cloak of Protection: AC
+  18 -> 19, every saving throw +1, and spell attacks +8 -> +10 (Sorcerous
+  Burst and Chromatic Orb included). The Cloak stays in inventory, unattuned.
 
 ### Fixed
 - `docs/LANEZEL.md` was still at level 9; it now matches the sheet.

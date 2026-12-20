@@ -1,8 +1,8 @@
 // Short Rest / Long Rest logic
-import { CHARACTER, TINKER_RECIPES } from './data.js?v=34';
-import { getState, update } from './state.js?v=26';
+import { CHARACTER, TINKER_RECIPES } from './data.js?v=35';
+import { getState, update } from './state.js?v=27';
 import { rollHitDie } from './dice.js?v=7';
-import { logRoll } from './log.js?v=10';
+import { logRoll } from './log.js?v=11';
 import { fireMadnessEvent } from './madness.js?v=9';
 
 export function shortRest(hitDiceToSpend) {
@@ -106,12 +106,20 @@ export function longRest() {
   const wandAfter = Math.min(7, wandBefore + wandRecharge);
   update('wandOfMagicMissiles', wandAfter);
 
+  // Staff of Power: recharge 2d8+4, max 20
+  const staffRecharge = (Math.floor(Math.random() * 8) + 1) + (Math.floor(Math.random() * 8) + 1) + 4;
+  const staffBefore = getState().staffOfPower || 0;
+  const staffAfter = Math.min(20, staffBefore + staffRecharge);
+  update('staffOfPower', staffAfter);
+
   fireMadnessEvent('longRest');
 
   const wandGain = wandAfter - wandBefore;
   const wandMsg = wandGain > 0 ? ` Wand of MM: +${wandGain} charges (${wandBefore} -> ${wandAfter}).` : '';
+  const staffGain = staffAfter - staffBefore;
+  const staffMsg = staffGain > 0 ? ` Staff of Power: +${staffGain} charges (${staffBefore} -> ${staffAfter}).` : '';
   const msg = newExhaustion > 0
-    ? `Long Rest: Full restore. Exhaustion ${s.exhaustion} -> ${newExhaustion}.${wandMsg}`
-    : `Long Rest: Full restore.${wandMsg}`;
+    ? `Long Rest: Full restore. Exhaustion ${s.exhaustion} -> ${newExhaustion}.${wandMsg}${staffMsg}`
+    : `Long Rest: Full restore.${wandMsg}${staffMsg}`;
   logRoll('healing', msg);
 }

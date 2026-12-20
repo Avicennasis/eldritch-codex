@@ -1,9 +1,9 @@
 // DOM rendering, event binding, panel updates
-import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS } from './data.js?v=34';
-import { getState, update, updateNested, resetAll } from './state.js?v=26';
+import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS } from './data.js?v=35';
+import { getState, update, updateNested, resetAll } from './state.js?v=27';
 import * as dice from './dice.js?v=7';
-import { logRoll, renderLog, doClearLog } from './log.js?v=10';
-import { shortRest, longRest } from './rest.js?v=19';
+import { logRoll, renderLog, doClearLog } from './log.js?v=11';
+import { shortRest, longRest } from './rest.js?v=20';
 import { SPELL_FULL_TEXT } from './spelltext.js?v=9';
 import { fireMadnessEvent, triggerScreenShake, triggerDamageFlash } from './madness.js?v=9';
 
@@ -64,6 +64,7 @@ function cacheElements() {
     rimesPip: document.getElementById('rimes-free-pip'),
     wandSecretsPips: document.getElementById('wand-secrets-pips'),
     wandMmPips: document.getElementById('wand-mm-pips'),
+    staffPowerPips: document.getElementById('staff-power-pips'),
     xanthridPip: document.getElementById('xanthrid-pip'),
     aurilsAbodePip: document.getElementById('aurils-abode-pip'),
     inspirationStar: document.getElementById('inspiration-star'),
@@ -919,6 +920,7 @@ const RESOURCE_KEY_MAP = {
   'rimes-free-pip': 'rimesBindingIceFree',
   'wand-secrets-pips': 'wandOfSecrets',
   'wand-mm-pips': 'wandOfMagicMissiles',
+  'staff-power-pips': 'staffOfPower',
   'xanthrid-pip': 'xanthrid',
   'aurils-abode-pip': 'aurilsAbode',
 };
@@ -1033,6 +1035,7 @@ function renderResources() {
   renderToggle(els.rimesPip, 'rimesBindingIceFree');
   renderPips(els.wandSecretsPips, 'wandOfSecrets', 3);
   renderPips(els.wandMmPips, 'wandOfMagicMissiles', 7);
+  renderPips(els.staffPowerPips, 'staffOfPower', RESOURCE_LIMITS.staffOfPower);
   renderToggle(els.xanthridPip, 'xanthrid');
   renderToggle(els.aurilsAbodePip, 'aurilsAbode');
 }
@@ -3577,7 +3580,7 @@ async function rollLucky() {
 async function rollConcentrationCheck() {
   if (!getState().concentration) return;
   clearDiceActions();
-  const modifier = CHARACTER.abilities.CON.save; // +7 (CON +2, prof +4, Cloak +1)
+  const modifier = CHARACTER.abilities.CON.save; // +8 (CON +2, prof +4, Staff of Power +2)
   const result = dice.rollAdvantage(modifier); // Warcaster = advantage
 
   await dice.animateDice(els.diceStage, [

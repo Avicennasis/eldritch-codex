@@ -13,18 +13,18 @@ export const CHARACTER = {
   proficiencyBonus: 4,
   passivePerception: 15,
 
-  ac: 18,         // Aegis of the First Forge 17 (15+DEX) + Cloak +1
+  ac: 19,         // Aegis of the First Forge 17 (15+DEX) + Staff of Power +2
   maxHp: 68,
   hitDice: { count: 11, die: 6 },
   initiative: 2,  // DEX mod
 
   abilities: {
-    STR: { score: 8,  mod: -1, save: 0  },
-    DEX: { score: 14, mod: 2,  save: 3  },
-    CON: { score: 15, mod: 2,  save: 7  },
-    INT: { score: 10, mod: 0,  save: 1  },
-    WIS: { score: 12, mod: 1,  save: 2  },
-    CHA: { score: 18, mod: 4,  save: 9  },
+    STR: { score: 8,  mod: -1, save: 1  },
+    DEX: { score: 14, mod: 2,  save: 4  },
+    CON: { score: 15, mod: 2,  save: 8  },
+    INT: { score: 10, mod: 0,  save: 2  },
+    WIS: { score: 12, mod: 1,  save: 3  },
+    CHA: { score: 18, mod: 4,  save: 10 },
   },
 
   skills: {
@@ -39,7 +39,7 @@ export const CHARACTER = {
   spellcasting: {
     ability: 'CHA',
     saveDC: 16,
-    attackBonus: 8,
+    attackBonus: 10, // +8 base + Staff of Power +2
   },
 
   spellSlots: {
@@ -65,19 +65,19 @@ export const CHARACTER = {
 export const ATTUNEMENT = {
   max: 3,
   items: [
-    { name: 'Cloak of Protection', effect: '+1 AC, +1 all saves' },
+    { name: 'Staff of Power', effect: '+2 AC, +2 all saves, +2 spell attacks; 20 charges' },
     { name: 'Sapphire of Power', effect: 'Regain 1 spell slot (3rd or lower), 1/dawn' },
     { name: 'Brooch of Shielding', effect: 'Resist Force, immune to Magic Missile' },
   ],
 };
 
 export const ABILITY_DETAILS = {
-  STR: { profSave: false, saveBreakdown: '-1 mod + 1 Cloak' },
-  DEX: { profSave: false, saveBreakdown: '+2 mod + 1 Cloak' },
-  CON: { profSave: true,  saveBreakdown: '+2 mod + 4 prof + 1 Cloak' },
-  INT: { profSave: false, saveBreakdown: '0 mod + 1 Cloak' },
-  WIS: { profSave: false, saveBreakdown: '+1 mod + 1 Cloak' },
-  CHA: { profSave: true,  saveBreakdown: '+4 mod + 4 prof + 1 Cloak' },
+  STR: { profSave: false, saveBreakdown: '-1 mod + 2 Staff' },
+  DEX: { profSave: false, saveBreakdown: '+2 mod + 2 Staff' },
+  CON: { profSave: true,  saveBreakdown: '+2 mod + 4 prof + 2 Staff' },
+  INT: { profSave: false, saveBreakdown: '0 mod + 2 Staff' },
+  WIS: { profSave: false, saveBreakdown: '+1 mod + 2 Staff' },
+  CHA: { profSave: true,  saveBreakdown: '+4 mod + 4 prof + 2 Staff' },
 };
 
 export const TINKER_RECIPES = [
@@ -96,9 +96,10 @@ export const TINKER_RECIPES = [
 
 export const WEAPONS = [
   { name: 'Dagger',          atkBonus: 6, damage: '1d4+2',  notes: 'Finesse, Light, Nick, Thrown' },
+  { name: 'Staff of Power',  atkBonus: 5, damage: '1d6+1',  notes: '+2 magic quarterstaff. 1d8+1 versatile' },
   { name: 'Quarterstaff',    atkBonus: 3, damage: '1d6-1',  notes: '1d8-1 versatile' },
-  { name: 'Sorcerous Burst', atkBonus: 8, damage: '3d8',    notes: 'V,S, 120 ft. Exploding 8s' },
-  { name: 'Chromatic Orb',   atkBonus: 8, damage: '3d8',    notes: '90 ft. Choose type. Leaps on doubles', spellLevel: 1 },
+  { name: 'Sorcerous Burst', atkBonus: 10, damage: '3d8',    notes: 'V,S, 120 ft. Exploding 8s' },
+  { name: 'Chromatic Orb',   atkBonus: 10, damage: '3d8',    notes: '90 ft. Choose type. Leaps on doubles', spellLevel: 1 },
 ];
 
 export const SPELLS = [
@@ -365,6 +366,7 @@ export const RESOURCE_LIMITS = {
   rimesBindingIceFree: 1,
   wandOfSecrets: 3,
   wandOfMagicMissiles: 7,
+  staffOfPower: 20,
   xanthrid: 1,
   aurilsAbode: 1,
 };
@@ -461,12 +463,12 @@ export const CONDITION_DESCRIPTIONS = {
 };
 
 export const STAT_DESCRIPTIONS = {
-  'Armor Class': 'How hard you are to hit. 17 base (Aegis of the First Forge: 15 + DEX 2) + 1 (Cloak of Protection) = 18.',
+  'Armor Class': 'How hard you are to hit. 17 base (Aegis of the First Forge: 15 + DEX 2) + 2 (Staff of Power) = 19.',
   'Speed': 'Distance you can move on your turn.',
   'Initiative': 'Added to a d20 roll to determine turn order. Based on DEX modifier (+2).',
   'Proficiency': 'Bonus added to attacks, saves, and skills you are proficient in. Based on character level.',
   'Spell Save DC': '8 + proficiency (+4) + CHA (+4) = 16. The DC enemies must beat on your spell saves.',
-  'Spell Attack': 'Proficiency (+4) + CHA (+4) = +8. Added to d20 when making spell attack rolls.',
+  'Spell Attack': 'Proficiency (+4) + CHA (+4) + Staff of Power (+2) = +10. Added to d20 when making spell attack rolls.',
 };
 
 export const SKILL_DESCRIPTIONS = {
@@ -488,6 +490,7 @@ export const RESOURCE_DESCRIPTIONS = {
   rimesBindingIceFree: 'You can cast Auril\'s Binding Ice once without using a spell slot. Recharges on a Long Rest.',
   wandOfSecrets: 'While holding this wand, you can take a Magic action to expend 1 charge. If a secret door or trap is within 30 feet of you, the wand pulses and points to the closest one. 3 charges, regains all daily at dawn.',
   wandOfMagicMissiles: 'This wand has 7 charges. While holding it, you can expend charges to cast Magic Missile: 1 charge for 1st level (3 darts), 2 charges for 2nd level (4 darts), 3 charges for 3rd level (5 darts). Each dart deals 1d4+1 Force damage. The wand regains 1d6+1 charges daily at dawn. If you expend the last charge, roll a d20 — on a 1, the wand crumbles to dust.',
+  staffOfPower: 'Staff of Power. 20 charges, regains 2d8+4 daily at dawn (rolled automatically on a Long Rest). Spells (charges): Cone of Cold 5, Fireball (5th) 5, Globe of Invulnerability 6, Hold Monster 5, Levitate 2, Lightning Bolt (5th) 5, Magic Missile 1, Ray of Enfeeblement 1, Wall of Force 5. Uses your spell save DC. If you expend the last charge, roll 1d20: on a 1 the staff keeps its +2 to attack and damage but loses all other properties; on a 20 it regains 1d8+2 charges.',
   xanthrid: 'Xanthrid — Celestial Ray companion. Once per Long Rest.',
   aurilsAbode: 'This shard of ice never melts, always chilling whatever it touches. As a Magic Action, it transforms into a protective shelter within 30 feet of you. The shelter must fit in a 40-foot Cube. It has one door and up to four windows, which only you can open or close. It has a floor and a roof and maintains a comfortable temperature inside. The shelter has AC 15, 30 Hit Points, and immunity to poison and psychic damage. The shelter lasts for 24 hours, until you dismiss it as a Magic Action, or until it is reduced to 0 Hit Points. Once used, it can\'t transform again until the next dawn.',
 };
@@ -498,7 +501,8 @@ export const INVENTORY = [
   { name: 'Potion of Cold Resistance',  category: 'Potions',     qty: 1, notes: 'Resist Cold, 1 hr', description: 'When you drink this potion, you gain Resistance to Cold damage for 1 hour.' },
   { name: 'Wand of Secrets',            category: 'Magic Items', qty: 1, notes: '3/day — detects secret doors/traps within 30 ft', description: 'While holding this wand, you can take a Magic action to expend 1 charge. If a secret door or trap is within 30 feet of you, the wand pulses and points to the closest one. The wand has 3 charges and regains all expended charges daily at dawn.' },
   { name: 'Reforged Ring of Cold Resistance', category: 'Magic Items', qty: 1, notes: 'Resist Cold (reforged — no attunement)', description: 'While wearing this ring, you have Resistance to Cold damage. Reforged on the Anvil of Disjunction in Ythryn to remove its attunement requirement (sacrificing another magic item), so it no longer requires attunement.' },
-  { name: 'Cloak of Protection',       category: 'Magic Items', qty: 1, notes: '+1 AC, +1 saves (attune)', description: 'While wearing this cloak, you gain a +1 bonus to AC and saving throws. Requires Attunement.' },
+  { name: 'Cloak of Protection',       category: 'Magic Items', qty: 1, notes: '+1 AC, +1 saves (not attuned — swapped for Staff of Power)', description: 'While wearing this cloak, you gain a +1 bonus to AC and saving throws. Requires Attunement. Currently unattuned: its attunement slot went to the Staff of Power, so it grants no bonus.' },
+  { name: 'Staff of Power',            category: 'Magic Items', qty: 1, notes: '+2 AC/saves/spell atk, 20 charges (attune)', description: 'This staff has 20 charges and can be wielded as a magic Quarterstaff that grants a +2 bonus to attack rolls and damage rolls made with it. While holding it, you gain a +2 bonus to Armor Class, saving throws, and spell attack rolls. Spells: while holding the staff, you can cast one of the following spells from it, using your spell save DC: Cone of Cold (5 charges), Fireball (level 5 version, 5), Globe of Invulnerability (6), Hold Monster (5), Levitate (2), Lightning Bolt (level 5 version, 5), Magic Missile (1), Ray of Enfeeblement (1), Wall of Force (5). Regaining Charges: the staff regains 2d8 + 4 expended charges daily at dawn. If you expend the last charge, roll 1d20. On a 1, the staff retains its +2 bonus to attack rolls and damage rolls but loses all other properties. On a 20, the staff regains 1d8 + 2 charges. Retributive Strike: you can take a Magic action to break the staff over your knee or against a solid surface. The staff is destroyed and releases its magic in an explosion that fills a 30-foot Emanation originating from itself. You have a 50 percent chance to instantly travel to a random plane of existence, avoiding the explosion. If you fail to avoid the effect, you take Force damage equal to 16 times the number of charges in the staff. Each other creature in the area makes a DC 17 Dexterity saving throw. On a failed save, a creature takes Force damage equal to 4 times the number of charges in the staff. On a successful save, a creature takes half as much damage. Requires Attunement by a Sorcerer, Warlock, or Wizard.' },
   { name: 'Wand of Magic Missiles',    category: 'Magic Items', qty: 1, notes: '7 charges — Magic Missile up to 3rd level', description: 'This wand has 7 charges. Expend 1-3 charges to cast Magic Missile at 1st-3rd level (3-5 darts, 1d4+1 Force each). Regains 1d6+1 charges at dawn. If last charge spent, roll d20 — on a 1 the wand is destroyed.' },
   { name: 'Brooch of Shielding',       category: 'Magic Items', qty: 1, notes: 'Resist Force, immune to Magic Missile (attune)', description: 'While wearing this brooch, you have Resistance to Force damage, and you are immune to damage from the Magic Missile spell. Requires Attunement.' },
   { name: 'Sapphire of Power',        category: 'Magic Items', qty: 1, notes: 'Regain 1 spell slot (3rd or lower), 1/dawn (attune)', description: 'While this sapphire is on your person, you can speak its command word to regain one expended spell slot of 3rd level or lower. Once used, it can\'t be used again until the next dawn. Requires Attunement by a spellcaster.' },

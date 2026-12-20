@@ -17,7 +17,7 @@
 
 | | |
 |---|---|
-| **Armor Class** | 18 (Aegis of the First Forge 17 + Cloak of Protection +1) |
+| **Armor Class** | 19 (Aegis of the First Forge 17 + Staff of Power +2) |
 | **Hit Points** | 68 Max |
 | **Hit Dice** | 11d6 |
 | **Initiative** | +2 |
@@ -30,14 +30,14 @@
 
 | Ability | Score | Modifier | Saving Throw | Breakdown |
 |---|:---:|:---:|:---:|---|
-| **Strength** | 8 | -1 | +0 | -1 mod + 1 Cloak |
-| **Dexterity** | 14 | +2 | +3 | +2 mod + 1 Cloak |
-| **Constitution** | 15 | +2 | +7 | +2 mod + 4 prof + 1 Cloak |
-| **Intelligence** | 10 | +0 | +1 | 0 mod + 1 Cloak |
-| **Wisdom** | 12 | +1 | +2 | +1 mod + 1 Cloak |
-| **Charisma** | 18 | +4 | +9 | +4 mod + 4 prof + 1 Cloak |
+| **Strength** | 8 | -1 | +1 | -1 mod + 2 Staff |
+| **Dexterity** | 14 | +2 | +4 | +2 mod + 2 Staff |
+| **Constitution** | 15 | +2 | +8 | +2 mod + 4 prof + 2 Staff |
+| **Intelligence** | 10 | +0 | +2 | 0 mod + 2 Staff |
+| **Wisdom** | 12 | +1 | +3 | +1 mod + 2 Staff |
+| **Charisma** | 18 | +4 | +10 | +4 mod + 4 prof + 2 Staff |
 
-> **Note:** All saving throws include +1 from Cloak of Protection. Warcaster grants Advantage on CON saves to maintain concentration.
+> **Note:** All saving throws include +2 from the Staff of Power (while held). Warcaster grants Advantage on CON saves to maintain concentration.
 
 ## Skills
 
@@ -54,7 +54,7 @@
 
 | Item | Effect |
 |---|---|
-| Cloak of Protection | +1 AC, +1 all saves |
+| Staff of Power | +2 AC, +2 all saves, +2 spell attacks; 20 charges |
 | Sapphire of Power | Regain 1 spell slot (3rd or lower), 1/dawn |
 | Brooch of Shielding | Resist Force, immune to Magic Missile |
 
@@ -63,9 +63,10 @@
 | Weapon | Atk Bonus | Damage | Notes |
 |---|:---:|---|---|
 | Dagger | +6 | 1d4+2 | Finesse, Light, Nick, Thrown |
+| Staff of Power | +5 | 1d6+1 / 1d8+1 | +2 magic quarterstaff, Versatile |
 | Quarterstaff | +3 | 1d6-1 / 1d8-1 | Versatile |
-| Sorcerous Burst | +8 | 3d8 | V, S, 120 ft. Exploding 8s (cascade) |
-| Chromatic Orb | +8 | 3d8 | 90 ft. Choose damage type. Leaps on doubles |
+| Sorcerous Burst | +10 | 3d8 | V, S, 120 ft. Exploding 8s (cascade) |
+| Chromatic Orb | +10 | 3d8 | 90 ft. Choose damage type. Leaps on doubles |
 
 ## Spellcasting
 
@@ -73,7 +74,7 @@
 |---|---|
 | **Spellcasting Ability** | Charisma (+4) |
 | **Spell Save DC** | 16 |
-| **Spell Attack Bonus** | +8 |
+| **Spell Attack Bonus** | +10 (+8 base, +2 Staff of Power) |
 
 ## Spell Slots
 
@@ -205,12 +206,13 @@
 
 ### Armor & Clothing
 - Aegis of the First Forge (AC 17; masterwork half plate — Flawless Articulation lets you cast without Armor Training)
-- Cloak of Protection (+1 AC, +1 all saves; attunement)
+- Cloak of Protection (+1 AC, +1 all saves; not attuned, slot given to the Staff of Power)
 - Traveler's Clothes
 - Parka
 - Snowshoes
 
 ### Magic Items
+- Staff of Power (+2 AC, saves, and spell attacks; +2 quarterstaff; 20 charges; attunement)
 - Wand of Secrets (3/day — detects secret doors/traps within 30 ft)
 - Reforged Ring of Cold Resistance (reforged on the Anvil of Disjunction in Ythryn — attunement requirement removed by sacrificing another magic item; now works passively without attunement)
 - Wand of Magic Missiles (7 charges — Magic Missile up to 3rd level)
