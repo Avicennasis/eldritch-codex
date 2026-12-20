@@ -16,6 +16,7 @@ Built for an Aasimar Aberrant Mind Sorcerer running *Icewind Dale: Rime of the F
 - **Spell Slots** — 1st through 5th level with pip toggles, supports temporary slots above base max (Font of Magic)
 - **Sorcery Points** — SP pool with +/- controls and SP-to-slot conversion (temporary slots vanish on long rest)
 - **Psionic Sorcery** — cast Aberrant Mind spells using SP instead of spell slots
+- **Item Casting** — cast Staff of Power and wand spells from their charges instead of spell slots, with a picker when more than one item (or level) can cast the spell
 - **Dice Roller** — SVG polyhedral dice with tumble animations, saving throws, attack rolls (auto-roll damage, doubled on crit)
 - **Spell Cards** — per-level tabs with short descriptions, expandable full text, "Show All" and "Expand All" toggles
 - **Inventory** — items across 6 categories with quantity controls, collapsible headers, and an in-app Store for purchasing potions and spell scrolls

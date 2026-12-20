@@ -132,7 +132,7 @@ export const SPELLS = [
   // 3rd Level
   { level: 3, name: 'Counterspell',     source: 'Sorcerer',  school: 'Abjuration',   target: 'single', damageType: null, castTime: 'Reaction', range: '60 ft.', damage: null, concentration: false, description: 'Interrupt spell. Target makes CON save.' },
   { level: 3, name: 'Fear',             source: 'Sorcerer',  school: 'Illusion',     target: 'area',   damageType: null, castTime: 'Action', range: 'Self (30-ft cone)', damage: null, concentration: true, description: 'WIS save or Frightened. Must Dash away.' },
-  { level: 3, name: 'Fireball',         source: 'Sorcerer',  school: 'Evocation',    target: 'area',   damageType: ['Fire'], castTime: 'Action', range: '150 ft.', damage: '8d6 Fire', concentration: false, description: '20-ft sphere. DEX save. Half on success.', upcast: { dieSides: 6, perLevel: 1 } },
+  { level: 3, name: 'Fireball',         source: 'Sorcerer',  school: 'Evocation',    target: 'area',   damageType: ['Fire'], castTime: 'Action', range: '150 ft.', damage: '8d6 Fire', concentration: false, description: '20-ft sphere. DEX save. Half on success. Staff of Power: 5 charges, level 5 version (10d6).', upcast: { dieSides: 6, perLevel: 1 }, itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 5, cost: 5 }] },
   { level: 3, name: 'Haste',            source: 'Sorcerer',  school: 'Transmutation', target: 'ally',   damageType: null, castTime: 'Action', range: '30 ft.', damage: null, concentration: true, description: 'Willing creature: +2 AC, double speed, extra action. 1 min. Lethargy when ends.' },
   { level: 3, name: 'Sending',          source: 'Aberrant',  school: 'Divination',   target: 'utility', damageType: null, castTime: 'Action', range: 'Unlimited', damage: null, concentration: false, description: '25-word message to known creature. Any plane.' },
   { level: 3, name: 'Void of Torment',  source: 'Aberrant',  school: 'Conjuration',  target: 'area',   damageType: ['Cold','Acid'], castTime: 'Action', range: '150 ft.', damage: '2d6 Cold + 2d6 Acid', concentration: true, description: '20-ft sphere darkness. Cold start, Acid end of turn.', upcast: { dieSides: 6, perLevel: 1, note: 'Cold or Acid' } },
@@ -152,6 +152,17 @@ export const SPELLS = [
 
   // 6th Level
   { level: 6, name: 'Sunbeam',              source: 'Sorcerer',  school: 'Evocation',    target: 'area',   damageType: ['Radiant'], castTime: 'Action', range: 'Self (60-ft line)', damage: '6d8 Radiant', concentration: true, description: '5×60-ft line. CON save: 6d8 Radiant + Blinded until start of your next turn; half on success. Magic action to fire a new line each turn. Mote sheds sunlight 30 ft.' },
+
+  // Magic item spells — cast with item charges, never spell slots (itemOnly)
+  { level: 1, name: 'Magic Missile',        source: 'Wand/Staff', sourceGroup: 'Item', school: 'Evocation', target: 'single', damageType: ['Force'], castTime: 'Action', range: '120 ft.', damage: '3x 1d4+1 Force', concentration: false, itemOnly: true, description: 'Auto-hit darts, 1d4+1 Force each. Wand: 1/2/3 charges for 1st/2nd/3rd level (3/4/5 darts). Staff: 1 charge, 1st level.', upcast: { rays: true, perLevel: 1 }, itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 1, cost: 1 }, { item: 'wandOfMagicMissiles', label: 'Wand', level: 1, cost: 1 }, { item: 'wandOfMagicMissiles', label: 'Wand', level: 2, cost: 2 }, { item: 'wandOfMagicMissiles', label: 'Wand', level: 3, cost: 3 }] },
+  { level: 2, name: 'Levitate',             source: 'Staff of Power', sourceGroup: 'Item', school: 'Transmutation', target: 'utility', damageType: null, castTime: 'Action', range: '60 ft.', damage: null, concentration: true, itemOnly: true, description: 'Creature or object (up to 500 lb) rises up to 20 ft. Unwilling: CON save. 10 min. Staff: 2 charges.', itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 2, cost: 2 }] },
+  { level: 2, name: 'Ray of Enfeeblement',  source: 'Staff of Power', sourceGroup: 'Item', school: 'Necromancy', target: 'single', damageType: null, castTime: 'Action', range: '60 ft.', damage: null, concentration: true, itemOnly: true, description: 'CON save. Fail: Disadvantage on STR D20 Tests, -1d8 to its damage rolls; repeats save each turn. Success: Disadvantage on next attack. Staff: 1 charge.', itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 2, cost: 1 }] },
+  { level: 3, name: 'Lightning Bolt',       source: 'Staff of Power', sourceGroup: 'Item', school: 'Evocation', target: 'area', damageType: ['Lightning'], castTime: 'Action', range: 'Self (100-ft line)', damage: '8d6 Lightning', concentration: false, itemOnly: true, description: '100×5-ft line. DEX save. Half on success. Staff: 5 charges, level 5 version (10d6).', upcast: { dieSides: 6, perLevel: 1 }, itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 5, cost: 5 }] },
+  { level: 5, name: 'Cone of Cold',         source: 'Staff of Power', sourceGroup: 'Item', school: 'Evocation', target: 'area', damageType: ['Cold'], castTime: 'Action', range: 'Self (60-ft cone)', damage: '8d8 Cold', concentration: false, itemOnly: true, description: '60-ft cone. CON save. Half on success. Slain creatures become frozen statues. Staff: 5 charges.', upcast: { dieSides: 8, perLevel: 1 }, itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 5, cost: 5 }] },
+  { level: 5, name: 'Hold Monster',         source: 'Staff of Power', sourceGroup: 'Item', school: 'Enchantment', target: 'single', damageType: null, castTime: 'Action', range: '90 ft.', damage: null, concentration: true, itemOnly: true, description: 'WIS save or Paralyzed. Repeats save at end of each of its turns. 1 min. Staff: 5 charges.', itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 5, cost: 5 }] },
+  { level: 5, name: 'Wall of Force',        source: 'Staff of Power', sourceGroup: 'Item', school: 'Evocation', target: 'area', damageType: null, castTime: 'Action', range: '120 ft.', damage: null, concentration: true, itemOnly: true, description: 'Invisible wall: ten 10×10 panels or 10-ft dome/globe. Immune to damage, blocks ethereal travel. 10 min. Staff: 5 charges.', itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 5, cost: 5 }] },
+  { level: 6, name: 'Globe of Invulnerability', source: 'Staff of Power', sourceGroup: 'Item', school: 'Abjuration', target: 'self', damageType: null, castTime: 'Action', range: 'Self (10-ft emanation)', damage: null, concentration: true, itemOnly: true, description: 'Spells of level 5 or lower cast from outside can\'t affect anything inside. 1 min. Staff: 6 charges.', itemCasts: [{ item: 'staffOfPower', label: 'Staff', level: 6, cost: 6 }] },
+  { level: null, kind: 'item', name: 'Wand of Secrets', source: 'Wand of Secrets', sourceGroup: 'Item', school: null, target: 'utility', damageType: null, castTime: 'Action', range: 'Self (30 ft.)', damage: null, concentration: false, itemOnly: true, description: 'Magic action, 1 charge: the wand pulses and points to the nearest secret door or trap within 30 ft.', itemCasts: [{ item: 'wandOfSecrets', label: 'Wand', level: null, cost: 1 }] },
 ];
 
 export const CREATURES = {
@@ -354,6 +365,19 @@ export const POLYMORPH_FORMS = {
     bonusActions: [],
     traits: [],
   },
+};
+
+// Charged items that spell cards can cast from (state key -> item rules)
+export const CHARGED_ITEMS = {
+  staffOfPower: {
+    name: 'Staff of Power', max: 20,
+    lastCharge: { on1: 'The staff keeps its +2 to attack and damage rolls but loses all other properties.', on20: { count: 1, sides: 8, bonus: 2 } },
+  },
+  wandOfMagicMissiles: {
+    name: 'Wand of Magic Missiles', max: 7,
+    lastCharge: { on1: 'The wand crumbles into ashes and is destroyed.' },
+  },
+  wandOfSecrets: { name: 'Wand of Secrets', max: 3 },
 };
 
 export const RESOURCE_LIMITS = {

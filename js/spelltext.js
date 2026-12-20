@@ -465,4 +465,115 @@ export const SPELL_FULL_TEXT = {
 <p>Until the spell ends, you can take a Magic action to create a new Line of radiance.</p>
 <p>For the duration, a mote of brilliant radiance shines above you. It sheds Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. This light is sunlight.</p>`,
 
+// --- Magic Item Spells (cast with charges) ------------
+
+'Magic Missile': `
+<div class="sft-school">Level 1 Evocation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>120 feet</td></tr>
+  <tr><th>Components</th><td>V, S</td></tr>
+  <tr><th>Duration</th><td>Instantaneous</td></tr>
+</table>
+<p>You create three glowing darts of magical force. Each dart strikes a creature of your choice that you can see within range. A dart deals 1d4 + 1 Force damage to its target. The darts all strike simultaneously, and you can direct them to hit one creature or several.</p>
+<p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> The spell creates one more dart for each spell slot level above 1.</p>
+<p class="sft-upcast"><strong>Item Casting.</strong> Wand of Magic Missiles: 1 charge for the level 1 version, +1 level per extra charge (up to 3 charges, level 3, 5 darts). Staff of Power: 1 charge, level 1 version.</p>`,
+
+'Levitate': `
+<div class="sft-school">Level 2 Transmutation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>60 feet</td></tr>
+  <tr><th>Components</th><td>V, S, M (a metal spring)</td></tr>
+  <tr><th>Duration</th><td>Concentration, up to 10 minutes</td></tr>
+</table>
+<p>One creature or loose object of your choice that you can see within range rises vertically up to 20 feet and remains suspended there for the duration. The spell can levitate an object that weighs up to 500 pounds. An unwilling creature that succeeds on a Constitution saving throw is unaffected.</p>
+<p>The target can move only by pushing or pulling against a fixed object or surface within reach (such as a wall or a ceiling), which allows it to move as if it were climbing. You can change the target's altitude by up to 20 feet in either direction on your turn. If you are the target, you can move up or down as part of your move. Otherwise, you can take a Magic action to move the target, which must remain within the spell's range.</p>
+<p>When the spell ends, the target floats gently to the ground if it is still aloft.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 2 charges.</p>`,
+
+'Ray of Enfeeblement': `
+<div class="sft-school">Level 2 Necromancy</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>60 feet</td></tr>
+  <tr><th>Components</th><td>V, S</td></tr>
+  <tr><th>Duration</th><td>Concentration, up to 1 minute</td></tr>
+</table>
+<p>A beam of enervating energy shoots from you toward a creature within range. The target must make a Constitution saving throw. On a successful save, the target has Disadvantage on the next attack roll it makes until the start of your next turn.</p>
+<p>On a failed save, the target has Disadvantage on Strength-based D20 Tests for the duration. During that time, it also subtracts 1d8 from all its damage rolls. The target repeats the save at the end of each of its turns, ending the spell on a success.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 1 charge.</p>`,
+
+'Lightning Bolt': `
+<div class="sft-school">Level 3 Evocation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>Self</td></tr>
+  <tr><th>Components</th><td>V, S, M (a bit of fur and a crystal rod)</td></tr>
+  <tr><th>Duration</th><td>Instantaneous</td></tr>
+</table>
+<p>A stroke of lightning forming a 100-foot-long, 5-foot-wide Line blasts out from you in a direction you choose. Each creature in the Line makes a Dexterity saving throw, taking 8d6 Lightning damage on a failed save or half as much damage on a successful one.</p>
+<p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d6 for each spell slot level above 3.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 5 charges; cast as the level 5 version (10d6).</p>`,
+
+'Cone of Cold': `
+<div class="sft-school">Level 5 Evocation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>Self</td></tr>
+  <tr><th>Components</th><td>V, S, M (a small crystal or glass cone)</td></tr>
+  <tr><th>Duration</th><td>Instantaneous</td></tr>
+</table>
+<p>You unleash a blast of cold air. Each creature in a 60-foot Cone originating from you makes a Constitution saving throw, taking 8d8 Cold damage on a failed save or half as much damage on a successful one. A creature killed by this spell becomes a frozen statue until it thaws.</p>
+<p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> The damage increases by 1d8 for each spell slot level above 5.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 5 charges.</p>`,
+
+'Hold Monster': `
+<div class="sft-school">Level 5 Enchantment</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>90 feet</td></tr>
+  <tr><th>Components</th><td>V, S, M (a straight piece of iron)</td></tr>
+  <tr><th>Duration</th><td>Concentration, up to 1 minute</td></tr>
+</table>
+<p>Choose a creature that you can see within range. The target must succeed on a Wisdom saving throw or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success.</p>
+<p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> You can target one additional creature for each spell slot level above 5.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 5 charges.</p>`,
+
+'Wall of Force': `
+<div class="sft-school">Level 5 Evocation</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>120 feet</td></tr>
+  <tr><th>Components</th><td>V, S, M (a shard of glass)</td></tr>
+  <tr><th>Duration</th><td>Concentration, up to 10 minutes</td></tr>
+</table>
+<p>An invisible wall of force springs into existence at a point you choose within range. The wall appears in any orientation you choose, as a horizontal or vertical barrier or at an angle. It can be free floating or resting on a solid surface. You can form it into a hemispherical dome or a globe with a radius of up to 10 feet, or you can shape a flat surface made up of ten 10-foot-by-10-foot panels. Each panel must be contiguous with another panel. In any form, the wall is 1/4 inch thick and lasts for the duration. If the wall cuts through a creature's space when it appears, the creature is pushed to one side of the wall (you choose which side).</p>
+<p>Nothing can physically pass through the wall. It is immune to all damage and can't be dispelled by <em>Dispel Magic</em>. A <em>Disintegrate</em> spell destroys the wall instantly, however. The wall also extends into the Ethereal Plane and blocks ethereal travel through the wall.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 5 charges.</p>`,
+
+'Globe of Invulnerability': `
+<div class="sft-school">Level 6 Abjuration</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Action</td></tr>
+  <tr><th>Range</th><td>Self</td></tr>
+  <tr><th>Components</th><td>V, S, M (a glass bead)</td></tr>
+  <tr><th>Duration</th><td>Concentration, up to 1 minute</td></tr>
+</table>
+<p>An immobile, shimmering barrier appears in a 10-foot Emanation around you and remains for the duration.</p>
+<p>Any spell of level 5 or lower cast from outside the barrier can't affect anything within it. Such a spell can target creatures and objects within the barrier, but the spell has no effect on them. Similarly, the area within the barrier is excluded from areas of effect created by such spells.</p>
+<p class="sft-upcast"><strong>Using a Higher-Level Spell Slot.</strong> The barrier blocks spells of 1 level higher for each spell slot level above 6.</p>
+<p class="sft-upcast"><strong>Staff of Power.</strong> Costs 6 charges.</p>`,
+
+'Wand of Secrets': `
+<div class="sft-school">Wand, Uncommon (Magic Item)</div>
+<table class="sft-stats">
+  <tr><th>Casting Time</th><td>Magic action</td></tr>
+  <tr><th>Range</th><td>Self (30 feet)</td></tr>
+  <tr><th>Components</th><td>None (expend 1 charge)</td></tr>
+  <tr><th>Duration</th><td>Instantaneous</td></tr>
+</table>
+<p>While holding this wand, you can take a Magic action to expend 1 of its charges. If a secret door or trap is within 30 feet of you, the wand pulses and points to the one nearest to you.</p>
+<p class="sft-upcast"><strong>Charges.</strong> The wand has 3 charges and regains all expended charges daily at dawn.</p>`,
+
 };
