@@ -282,6 +282,15 @@
   gap: 8px;
 }
 
+/* Many-charge items (Staff of Power, 20 charges): own line, rows of 10 pips */
+.resource-counter.resource-counter--wide {
+  display: grid;
+  grid-template-columns: repeat(10, 22px);
+  justify-content: end;
+  flex-basis: 100%;
+  margin-top: 6px;
+}
+
 .resource-pip {
   width: 22px;
   height: 22px;
@@ -2222,6 +2231,48 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .spell-psi-btn.disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Cast from a charged item (Staff of Power, wands) — spends charges, not slots */
+.spell-item-cast {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.spell-item-select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  border-radius: 4px;
+  background: var(--elevated);
+  color: var(--cyan);
+  cursor: pointer;
+}
+
+.spell-item-btn {
+  background: none;
+  border: 1px solid rgba(0, 229, 255, 0.4);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.spell-item-btn:hover,
+.spell-item-select:hover {
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.7);
+}
+
+.spell-item-btn.disabled {
   opacity: 0.3;
   cursor: not-allowed;
 }

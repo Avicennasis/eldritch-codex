@@ -1,5 +1,5 @@
 // Session state model with server + localStorage persistence
-import { CHARACTER, INVENTORY } from './data.js?v=34';
+import { CHARACTER, INVENTORY } from './data.js?v=36';
 
 const STORAGE_KEY = 'dnd-lanezel-session';
 // Subscribers notified after any state mutation (pub/sub, FR-160/162).
@@ -41,6 +41,7 @@ function createDefaultState() {
     rimesBindingIceFree: 1,
     wandOfSecrets: 3,
     wandOfMagicMissiles: 7,
+    staffOfPower: 20,
     xanthrid: 1,
     aurilsAbode: 1,
     heroicInspiration: true,
@@ -173,6 +174,7 @@ function migrateState(data) {
   if (data.healingHands === undefined) data.healingHands = 1;
   if (data.wandOfSecrets === undefined) data.wandOfSecrets = 3;
   if (data.wandOfMagicMissiles === undefined) data.wandOfMagicMissiles = 7;
+  if (data.staffOfPower === undefined) data.staffOfPower = 20;
   if (data.xanthrid === undefined) data.xanthrid = 1;
   if (data.aurilsAbode === undefined) data.aurilsAbode = 1;
   if (data.physicalDice === undefined) data.physicalDice = false;

@@ -1,10 +1,10 @@
 // DOM rendering, event binding, panel updates
-import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS } from './data.js?v=34';
-import { getState, update, updateNested, resetAll } from './state.js?v=26';
+import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS, CHARGED_ITEMS } from './data.js?v=36';
+import { getState, update, updateNested, resetAll } from './state.js?v=28';
 import * as dice from './dice.js?v=7';
-import { logRoll, renderLog, doClearLog } from './log.js?v=10';
-import { shortRest, longRest } from './rest.js?v=19';
-import { SPELL_FULL_TEXT } from './spelltext.js?v=9';
+import { logRoll, renderLog, doClearLog } from './log.js?v=12';
+import { shortRest, longRest } from './rest.js?v=21';
+import { SPELL_FULL_TEXT } from './spelltext.js?v=11';
 import { fireMadnessEvent, triggerScreenShake, triggerDamageFlash } from './madness.js?v=9';
 
 // Cache DOM refs
@@ -64,6 +64,7 @@ function cacheElements() {
     rimesPip: document.getElementById('rimes-free-pip'),
     wandSecretsPips: document.getElementById('wand-secrets-pips'),
     wandMmPips: document.getElementById('wand-mm-pips'),
+    staffPowerPips: document.getElementById('staff-power-pips'),
     xanthridPip: document.getElementById('xanthrid-pip'),
     aurilsAbodePip: document.getElementById('aurils-abode-pip'),
     inspirationStar: document.getElementById('inspiration-star'),
@@ -919,6 +920,7 @@ const RESOURCE_KEY_MAP = {
   'rimes-free-pip': 'rimesBindingIceFree',
   'wand-secrets-pips': 'wandOfSecrets',
   'wand-mm-pips': 'wandOfMagicMissiles',
+  'staff-power-pips': 'staffOfPower',
   'xanthrid-pip': 'xanthrid',
   'aurils-abode-pip': 'aurilsAbode',
 };
@@ -1033,6 +1035,7 @@ function renderResources() {
   renderToggle(els.rimesPip, 'rimesBindingIceFree');
   renderPips(els.wandSecretsPips, 'wandOfSecrets', 3);
   renderPips(els.wandMmPips, 'wandOfMagicMissiles', 7);
+  renderPips(els.staffPowerPips, 'staffOfPower', RESOURCE_LIMITS.staffOfPower);
   renderToggle(els.xanthridPip, 'xanthrid');
   renderToggle(els.aurilsAbodePip, 'aurilsAbode');
 }
@@ -1113,6 +1116,19 @@ function resolveSpellCast(spell, castLevel, options = {}) {
     return { ok: true, note: ' (scroll)' };
   }
 
+  if (source === 'item') {
+    const opt = options.itemCast;
+    const item = CHARGED_ITEMS[opt.item];
+    const before = s[opt.item] || 0;
+    if (before < opt.cost) return { ok: false, note: '' };
+    const after = before - opt.cost;
+    update(opt.item, after);
+    fireMadnessEvent('spellCast', { slotLevel: slotLevel || 0 });
+    const lvlNote = slotLevel ? `, ${slotLevel}${getSuffix(slotLevel)} level` : '';
+    const chargeWord = opt.cost === 1 ? 'charge' : 'charges';
+    return { ok: true, note: ` (${item.name}: ${opt.cost} ${chargeWord}${lvlNote}, ${getState()[opt.item]} left)` };
+  }
+
   if (spell.level === 0) {
     fireMadnessEvent('spellCast', { slotLevel: 0 });
     return { ok: true, note: '' };
@@ -1134,6 +1150,118 @@ function resolveSpellCast(spell, castLevel, options = {}) {
   updateNested(`spellSlots.${slotLevel}`, available - 1);
   fireMadnessEvent('spellCast', { slotLevel });
   return { ok: true, note: '' };
+}
+
+// ─── Casting From Charged Items (staff / wands) ─────
+// Spell cards with `itemCasts` spend item charges instead of spell slots.
+const itemCastChoice = {}; // spell name -> selected itemCasts index (survives re-render)
+
+function canItemCast(opt) {
+  return (getState()[opt.item] || 0) >= opt.cost;
+}
+
+function itemCastLabel(opt) {
+  const lvl = opt.level ? ` L${opt.level}` : '';
+  return `${opt.label}${lvl} (${opt.cost})`;
+}
+
+async function castFromItem(spell, opt, hasDice) {
+  if (!canItemCast(opt)) return;
+  if (!checkAndSetConcentration(spell)) return;
+  const options = { source: 'item', itemCast: opt, skipConcentrationCheck: true };
+  const castLevel = opt.level ?? spell.level;
+  if (hasDice) {
+    await rollSpellDice(spell, castLevel, options);
+  } else {
+    castNoDamageSpell(spell, castLevel, options);
+  }
+  // Last-charge d20 goes in the log after the spell's own entry
+  if (getState()[opt.item] === 0 && CHARGED_ITEMS[opt.item].lastCharge) {
+    resolveLastCharge(opt.item);
+    renderLog(els.rollLog);
+  }
+}
+
+// Spending an item's last charge triggers its d20 roll (staff: 1 = loses its
+// properties, 20 = regains 1d8+2; wand of MM: 1 = destroyed).
+function resolveLastCharge(key) {
+  const item = CHARGED_ITEMS[key];
+  const rule = item.lastCharge;
+  if (getState().physicalDice) {
+    const on20 = rule.on20 ? ` On a 20 it regains ${rule.on20.count}d${rule.on20.sides}+${rule.on20.bonus} charges.` : '';
+    logRoll('resource', `${item.name}: last charge spent. Roll 1d20. On a 1: ${rule.on1}${on20}`);
+    return;
+  }
+  const d20 = dice.rollD20(0).die;
+  if (d20 === 1) {
+    logRoll('resource', `${item.name}: last charge spent, d20 = 1. ${rule.on1}`);
+  } else if (d20 === 20 && rule.on20) {
+    const r = dice.rollDamage(rule.on20.count, rule.on20.sides, rule.on20.bonus);
+    update(key, Math.min(item.max, r.total));
+    logRoll('resource', `${item.name}: last charge spent, d20 = 20! Regains [${r.dice.join(',')}]+${r.modifier} = ${r.total} charges.`);
+  } else {
+    logRoll('resource', `${item.name}: last charge spent, d20 = ${d20}. Nothing happens.`);
+  }
+}
+
+function buildItemCastControl(spell, hasDice) {
+  const wrap = document.createElement('span');
+  wrap.className = 'spell-item-cast';
+  const opts = spell.itemCasts;
+
+  // Keep the last choice while it is affordable; otherwise fall back to the
+  // first option that still has enough charges (e.g. wand empty -> staff)
+  let idx = itemCastChoice[spell.name];
+  if (idx === undefined || !opts[idx] || !canItemCast(opts[idx])) {
+    const firstOk = opts.findIndex(canItemCast);
+    idx = firstOk >= 0 ? firstOk : 0;
+  }
+
+  const btn = document.createElement('button');
+  btn.className = 'spell-item-btn';
+  const paintBtn = () => {
+    const opt = opts[idx];
+    btn.textContent = '';
+    const icon = document.createElement('i');
+    icon.className = 'fa-solid fa-wand-magic-sparkles';
+    btn.appendChild(icon);
+    btn.appendChild(document.createTextNode(` ${opt.cost}`));
+    const itemName = CHARGED_ITEMS[opt.item].name;
+    const have = getState()[opt.item] || 0;
+    const lvl = opt.level ? ` at ${opt.level}${getSuffix(opt.level)} level` : '';
+    btn.title = `Cast from ${itemName}${lvl}: ${opt.cost} charge${opt.cost === 1 ? '' : 's'} (${have} left). No spell slot.`;
+    btn.classList.toggle('disabled', !canItemCast(opt));
+  };
+
+  if (opts.length > 1) {
+    const select = document.createElement('select');
+    select.className = 'spell-item-select';
+    select.title = 'Choose which item (and level) to cast from';
+    opts.forEach((opt, i) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = itemCastLabel(opt);
+      if (!canItemCast(opt)) o.disabled = true;
+      select.appendChild(o);
+    });
+    select.value = String(idx);
+    select.addEventListener('click', (e) => e.stopPropagation());
+    select.addEventListener('change', () => {
+      idx = parseInt(select.value);
+      itemCastChoice[spell.name] = idx;
+      paintBtn();
+    });
+    wrap.appendChild(select);
+  }
+
+  paintBtn();
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    itemCastChoice[spell.name] = idx;
+    castFromItem(spell, opts[idx], hasDice);
+  });
+  wrap.appendChild(btn);
+  return wrap;
 }
 
 async function castSpellFromScroll(scrollName, spell) {
@@ -1488,8 +1616,8 @@ function renderStoreToggle() {
 function parseSpellDice(damageStr) {
   if (!damageStr) return null;
   // "3x 2d6 Fire" → rays pattern
-  const rayMatch = damageStr.match(/^(\d+)x\s+(\d+)d(\d+)/);
-  if (rayMatch) return { count: parseInt(rayMatch[2]), sides: parseInt(rayMatch[3]), rays: parseInt(rayMatch[1]) };
+  const rayMatch = damageStr.match(/^(\d+)x\s+(\d+)d(\d+)(?:\s*\+\s*(\d+))?/);
+  if (rayMatch) return { count: parseInt(rayMatch[2]), sides: parseInt(rayMatch[3]), rays: parseInt(rayMatch[1]), modifier: parseInt(rayMatch[4] || '0') };
   // Find all NdN groups
   const groups = [];
   for (const m of damageStr.matchAll(/(\d+)d(\d+)/g)) {
@@ -1502,6 +1630,7 @@ function parseSpellDice(damageStr) {
 
 function canCastSpell(spell) {
   const s = getState();
+  if (spell.itemOnly) return spell.itemCasts.some(canItemCast);
   if (spell.level === 0) return true;
   if (spell.freeCast && (s.rimesBindingIceFree || 0) > 0) return true;
   // Can cast via spell slot
@@ -1599,7 +1728,7 @@ function renderSpellCards() {
     // School
     if (spellFilters.school.length && !spellFilters.school.includes(sp.school)) return false;
     // Source
-    if (spellFilters.source.length && !spellFilters.source.includes(sp.source)) return false;
+    if (spellFilters.source.length && !spellFilters.source.includes(sp.sourceGroup || sp.source)) return false;
     // Damage type (damageType is an array or null — match if any selected type is in the spell's array)
     if (spellFilters.damageType.length) {
       if (!sp.damageType || !spellFilters.damageType.some(t => sp.damageType.includes(t))) return false;
@@ -1617,13 +1746,15 @@ function renderSpellCards() {
   });
 
   // Sort
+  // Non-spell item powers (level null) sort after the 6th-level spells
+  const lv = sp => sp.level ?? 99;
   const sorted = [...filtered].sort((a, b) => {
     if (spellSort === 'name') return a.name.localeCompare(b.name);
     if (spellSort === 'castTime') {
       const order = { 'Reaction': 0, 'Action': 1, '1 min': 2 };
-      return (order[a.castTime] ?? 9) - (order[b.castTime] ?? 9) || a.level - b.level;
+      return (order[a.castTime] ?? 9) - (order[b.castTime] ?? 9) || lv(a) - lv(b);
     }
-    return a.level - b.level || a.name.localeCompare(b.name); // default: level
+    return lv(a) - lv(b) || a.name.localeCompare(b.name); // default: level
   });
 
   // Show count
@@ -1643,7 +1774,7 @@ function renderSpellCards() {
       lastLevel = spell.level;
       const subheader = document.createElement('div');
       subheader.className = 'spell-level-header';
-      subheader.textContent = spell.level === 0 ? 'Cantrips' : `${spell.level}${getSuffix(spell.level)} Level`;
+      subheader.textContent = spell.level === null ? 'Magic Items' : spell.level === 0 ? 'Cantrips' : `${spell.level}${getSuffix(spell.level)} Level`;
       subheader.style.gridColumn = '1 / -1';
       els.spellGrid.appendChild(subheader);
     }
@@ -1671,7 +1802,8 @@ function renderSpellCards() {
     nameRow.appendChild(nameEl);
 
     // Die icon for spells with damage, cast icon for non-damage leveled spells
-    if (hasDice || spell.level > 0) {
+    // (item-only cards skip the slot controls; they cast from item charges)
+    if (!spell.itemOnly && (hasDice || spell.level > 0)) {
       const btn = document.createElement('button');
 
       if (hasDice) {
@@ -1743,6 +1875,9 @@ function renderSpellCards() {
         nameRow.appendChild(psiBtn);
       }
     }
+
+    // Cast from a charged item (Staff of Power, wands): spends charges, not slots
+    if (spell.itemCasts) nameRow.appendChild(buildItemCastControl(spell, hasDice));
 
     const rightSide = document.createElement('div');
     rightSide.className = 'spell-header-right';
@@ -1850,7 +1985,13 @@ async function rollSpellDice(spell, castLevel, options = {}) {
   if (!resource.ok) return;
 
   // Physical dice mode — slot consumed, skip animation
-  if (getState().physicalDice) return;
+  if (getState().physicalDice) {
+    if (options.source === 'item') {
+      logRoll('cast', `${spell.name}${resource.note}`);
+      renderLog(els.rollLog);
+    }
+    return;
+  }
 
   clearDiceActions();
 
@@ -1885,11 +2026,11 @@ async function rollSpellDice(spell, castLevel, options = {}) {
     let allDice = [];
     let total = 0;
     for (let r = 0; r < rayCount; r++) {
-      const roll = dice.rollDamage(parsed.count, parsed.sides, 0);
+      const roll = dice.rollDamage(parsed.count, parsed.sides, parsed.modifier || 0);
       allDice.push(...roll.dice);
       total += roll.total;
     }
-    result = { dice: allDice, total, modifier: 0 };
+    result = { dice: allDice, total, modifier: rayCount * (parsed.modifier || 0) };
     primarySides = parsed.sides;
   } else if (parsed.multi) {
     // Multiple groups (Void of Torment: 2d6 + 2d6)
@@ -1924,17 +2065,19 @@ async function rollSpellDice(spell, castLevel, options = {}) {
 
   await dice.animateRoll(els.diceResult, result.total, primarySides);
 
-  const upcastTag = slotLevel > spell.level ? ` (${slotLevel}${getSuffix(slotLevel)} slot)` : '';
+  const fromItem = options.source === 'item';
+  const upcastTag = slotLevel > spell.level ? ` (${slotLevel}${getSuffix(slotLevel)} ${fromItem ? 'level' : 'slot'})` : '';
   const leapTag = hasDoubles ? ' LEAPS!' : '';
-  els.diceBreakdown.textContent = `[${result.dice.join(', ')}]${leapTag}`;
+  const modTag = parsed.rays && result.modifier ? ` +${result.modifier}` : '';
+  els.diceBreakdown.textContent = `[${result.dice.join(', ')}]${modTag}${leapTag}`;
   els.diceLabel.textContent = spell.name + upcastTag;
 
   const isHealing = spell.damage.includes('Healing');
   const logType = isHealing ? 'healing' : 'damage';
-  const slotNote = spell.level > 0 && options.source !== 'scroll' ? ` (${slotLevel}${getSuffix(slotLevel)} slot)` : '';
+  const slotNote = spell.level > 0 && options.source !== 'scroll' && !fromItem ? ` (${slotLevel}${getSuffix(slotLevel)} slot)` : '';
   const sourceNote = resource.note || '';
   const resourceNote = slotNote;
-  logRoll(logType, `${spell.name}: [${result.dice.join(',')}] = ${result.total}${resourceNote}${sourceNote}${leapTag}`);
+  logRoll(logType, `${spell.name}: [${result.dice.join(',')}]${modTag} = ${result.total}${resourceNote}${sourceNote}${leapTag}`);
 
   // Show leap alert in actions area
   if (hasDoubles) showLeapAlert(slotLevel);
@@ -1954,7 +2097,7 @@ function castNoDamageSpell(spell, castLevel, options = {}) {
   const slotLevel = castLevel || spell.level;
   const resource = resolveSpellCast(spell, slotLevel, options);
   if (!resource.ok) return;
-  const upcastTag = slotLevel > spell.level && options.source !== 'scroll' ? ` (${slotLevel}${getSuffix(slotLevel)} slot)` : '';
+  const upcastTag = slotLevel > spell.level && options.source !== 'scroll' && options.source !== 'item' ? ` (${slotLevel}${getSuffix(slotLevel)} slot)` : '';
   logRoll('cast', `${spell.name}${upcastTag}${resource.note || ''}`);
 
   // Summon Aberration — activate the Aberrant Spirit companion
@@ -3577,7 +3720,7 @@ async function rollLucky() {
 async function rollConcentrationCheck() {
   if (!getState().concentration) return;
   clearDiceActions();
-  const modifier = CHARACTER.abilities.CON.save; // +7 (CON +2, prof +4, Cloak +1)
+  const modifier = CHARACTER.abilities.CON.save; // +8 (CON +2, prof +4, Staff of Power +2)
   const result = dice.rollAdvantage(modifier); // Warcaster = advantage
 
   await dice.animateDice(els.diceStage, [
