@@ -127,6 +127,7 @@
 |---|---|---|---|
 | 1st | Chromatic Orb | Sorcerer | 90 ft., 3d8, leaps on doubles |
 | 1st | Dissonant Whispers | Aberrant | 60 ft., 3d6 Psychic; Ψ1 SP |
+| 1st | Feather Fall | Divine Inspiration | Reaction, 60 ft., up to 5 falling creatures; DM bonus spell |
 | 1st | Shield | Sorcerer | Reaction, +5 AC |
 | 1st | Sleep | Sorcerer | 60 ft., Concentration |
 | 2nd | Auril's Binding Ice | Auril | Self (30-ft cone), 3d8 Cold; Free 1/day |
@@ -155,7 +156,7 @@
 
 > **Psionic Sorcery:** Spells marked Ψ can be cast using Sorcery Points without V/S components.
 >
-> **Free spells (don't count against the 14 prepared):** Auril's Binding Ice (Auril's gift), Friends (Ythryn Goblet), and Light (Aasimar Light Bearer). Cantrips never count against the limit; Auril's Binding Ice is both a free daily cast and a free known spell.
+> **Free spells (don't count against the 14 prepared):** Auril's Binding Ice (Auril's gift), Friends (Ythryn Goblet), Light (Aasimar Light Bearer), and Feather Fall (Divine Inspiration, a DM bonus spell). Cantrips never count against the limit; Auril's Binding Ice is both a free daily cast and a free known spell.
 >
 > **Psionic spell swap (DM-approved):** Arms of Hadar (1st) and Calm Emotions (2nd) from the Aberrant Psionic Spells list were swapped out by the DM for other spells (replacements not recorded). They are intentionally absent — not missing.
 

@@ -1,10 +1,10 @@
 // DOM rendering, event binding, panel updates
-import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS, CHARGED_ITEMS } from './data.js?v=36';
-import { getState, update, updateNested, resetAll } from './state.js?v=28';
+import { CHARACTER, WEAPONS, SPELLS, CONDITIONS, SPELL_SLOT_COSTS, DAMAGE_TYPES, STORE_POTIONS, RESOURCE_LIMITS, INVENTORY, RESOURCE_DESCRIPTIONS, STAT_DESCRIPTIONS, SKILL_DESCRIPTIONS, PANEL_DESCRIPTIONS, LANGUAGE_DESCRIPTIONS, RESISTANCE_DESCRIPTIONS, CONDITION_DESCRIPTIONS, ABERRANT_SPIRIT, XANTHRID_COMPANION, POLYMORPH_FORMS, ABILITY_DETAILS, ATTUNEMENT, TINKER_RECIPES, METAMAGIC_DESCRIPTIONS, CHARGED_ITEMS } from './data.js?v=37';
+import { getState, update, updateNested, resetAll } from './state.js?v=29';
 import * as dice from './dice.js?v=7';
-import { logRoll, renderLog, doClearLog } from './log.js?v=12';
-import { shortRest, longRest } from './rest.js?v=21';
-import { SPELL_FULL_TEXT } from './spelltext.js?v=11';
+import { logRoll, renderLog, doClearLog } from './log.js?v=13';
+import { shortRest, longRest } from './rest.js?v=22';
+import { SPELL_FULL_TEXT } from './spelltext.js?v=12';
 import { fireMadnessEvent, triggerScreenShake, triggerDamageFlash } from './madness.js?v=9';
 
 // Cache DOM refs
